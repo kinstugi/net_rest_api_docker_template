@@ -1,0 +1,15 @@
+version: '3.8'
+
+# Example override file for using SQL Server instead of PostgreSQL
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.sqlserver.yml up -d
+
+services:
+  api:
+    environment:
+      - Database__Provider=SqlServer
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=netrestapi;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
